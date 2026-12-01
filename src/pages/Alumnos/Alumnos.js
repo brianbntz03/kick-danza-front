@@ -4,7 +4,8 @@ import { api } from "../../service/apiRest";
 export function ListadoAlumnos() {
   const [alumnos, setAlumnos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // eslint-disable-line no-unused-vars
+const [error, setError] = useState(null);
 
   // --- Estados para la edición ---
   const [showModal, setShowModal] = useState(false);
