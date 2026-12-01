@@ -4,10 +4,7 @@ import { api } from "../../service/apiRest";
 export function ListadoAlumnos() {
   const [alumnos, setAlumnos] = useState([]);
   const [loading, setLoading] = useState(true);
-  // eslint-disable-line no-unused-vars
   const [setError] = useState(null);
-
-  // --- Estados para la edición ---
   const [showModal, setShowModal] = useState(false);
   const [alumnoEditando, setAlumnoEditando] = useState({
     id: null,
@@ -20,7 +17,7 @@ export function ListadoAlumnos() {
 
   const fetchAlumnos = async () => {
     try {
-      const res = await api.get("/alumnos");
+      const res = await api.get(`/alumnos`);
       setAlumnos(res.data);
     } catch (err) {
       setError("Error al cargar alumnos");
@@ -30,11 +27,9 @@ export function ListadoAlumnos() {
   };
 
   useEffect(() => {
-    const fetchAlumnos = async () => {};
     fetchAlumnos();
-  }, []);
+  }, );
 
-  // Función para abrir el modal con los datos del alumno
   const handleEditClick = (alumno) => {
     setAlumnoEditando({
       ...alumno,
@@ -48,7 +43,6 @@ export function ListadoAlumnos() {
     setShowModal(true);
   };
 
-  // Función para guardar los cambios
   const handleSaveChanges = async () => {
     try {
       await api.patch(`/alumnos/${alumnoEditando.id}`, alumnoEditando);
@@ -123,7 +117,6 @@ export function ListadoAlumnos() {
         </table>
       </div>
 
-      {/* --- MODAL DE EDICIÓN --- */}
       {showModal && (
         <div
           className="modal show d-block"

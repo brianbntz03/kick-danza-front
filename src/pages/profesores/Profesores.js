@@ -5,35 +5,31 @@ export function ListadoProfesores() {
   const [profesores, setProfesores] = useState([]);
   const [loading, setLoading] = useState(true);
   // eslint-disable-line no-unused-vars
-const [ setError] = useState(null);
+  const [setError] = useState(null);
 
-  // --- Estados para la edición ---
   const [showModal, setShowModal] = useState(false);
   const [profesorEditando, setProfesorEditando] = useState({
     id: null,
     nombre: "",
-    telefono: "", 
+    telefono: "",
     email: "",
     dni: "",
   });
 
   const fetchProfesores = async () => {
-    setLoading(true);
     try {
-      const res = await api.get("/profesores");
+      const res = await api.get(`/profesores`);
       setProfesores(res.data);
     } catch (err) {
       setError("Error al cargar profesores");
-      console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    const fetchProfesores = async () => {};
     fetchProfesores();
-  }, []);
+  });
 
   const handleEditClick = (profesor) => {
     setProfesorEditando(profesor);
@@ -42,10 +38,9 @@ const [ setError] = useState(null);
 
   const handleSaveChanges = async () => {
     try {
-      // Usamos el endpoint de profesores para el PATCH
       await api.patch(`/profesores/${profesorEditando.id}`, profesorEditando);
       setShowModal(false);
-      fetchProfesores(); 
+      fetchProfesores();
       alert("Profesor actualizado con éxito");
     } catch (err) {
       alert("Error al actualizar profesor");
@@ -53,9 +48,10 @@ const [ setError] = useState(null);
   };
 
   const handleEliminar = async (id) => {
-    if (!window.confirm("¿Estás seguro de eliminar este profesor?")) return;
+    if (!window.confirm("¿Estás seguro de eliminar este profesor?")) {
+      return;
+    }
     try {
-      // Usamos el endpoint de profesores para el DELETE
       await api.delete(`/profesores/${id}`);
       fetchProfesores();
       alert("Profesor eliminado");
@@ -63,7 +59,6 @@ const [ setError] = useState(null);
       alert("Error al eliminar");
     }
   };
-
   if (loading) return <p>Cargando profesores...</p>;
 
   return (
@@ -91,10 +86,16 @@ const [ setError] = useState(null);
                 <td>{profe.telefono}</td>
                 <td>{profe.email}</td>
                 <td>
-                  <button className="btn btn-sm btn-primary mr-2" onClick={() => handleEditClick(profe)}>
+                  <button
+                    className="btn btn-sm btn-primary mr-2"
+                    onClick={() => handleEditClick(profe)}
+                  >
                     Editar
                   </button>
-                  <button className="btn btn-sm btn-danger" onClick={() => handleEliminar(profe.id)}>
+                  <button
+                    className="btn btn-sm btn-danger"
+                    onClick={() => handleEliminar(profe.id)}
+                  >
                     Eliminar
                   </button>
                 </td>
@@ -106,12 +107,23 @@ const [ setError] = useState(null);
 
       {/* --- MODAL DE EDICIÓN --- */}
       {showModal && (
-        <div className="modal show d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+        <div
+          className="modal show d-block"
+          style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+        >
           <div className="modal-dialog">
             <div className="modal-content">
               <div className="modal-header">
-                <h5 className="modal-title">Editar Profesor #{profesorEditando.id}</h5>
-                <button type="button" className="close" onClick={() => setShowModal(false)}>&times;</button>
+                <h5 className="modal-title">
+                  Editar Profesor #{profesorEditando.id}
+                </h5>
+                <button
+                  type="button"
+                  className="close"
+                  onClick={() => setShowModal(false)}
+                >
+                  &times;
+                </button>
               </div>
               <div className="modal-body">
                 <div className="form-group">
@@ -120,7 +132,12 @@ const [ setError] = useState(null);
                     type="text"
                     className="form-control"
                     value={profesorEditando.nombre}
-                    onChange={(e) => setProfesorEditando({ ...profesorEditando, nombre: e.target.value })}
+                    onChange={(e) =>
+                      setProfesorEditando({
+                        ...profesorEditando,
+                        nombre: e.target.value,
+                      })
+                    }
                   />
                 </div>
                 <div className="form-group">
@@ -129,22 +146,39 @@ const [ setError] = useState(null);
                     type="text"
                     className="form-control"
                     value={profesorEditando.telefono}
-                    onChange={(e) => setProfesorEditando({ ...profesorEditando, telefono: e.target.value })}
+                    onChange={(e) =>
+                      setProfesorEditando({
+                        ...profesorEditando,
+                        telefono: e.target.value,
+                      })
+                    }
                   />
                 </div>
-                 <div className="form-group">
+                <div className="form-group">
                   <label>gmail</label>
                   <input
                     type="text"
                     className="form-control"
                     value={profesorEditando.email}
-                    onChange={(e) => setProfesorEditando({ ...profesorEditando, email: e.target.value })}
+                    onChange={(e) =>
+                      setProfesorEditando({
+                        ...profesorEditando,
+                        email: e.target.value,
+                      })
+                    }
                   />
                 </div>
               </div>
               <div className="modal-footer">
-                <button className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancelar</button>
-                <button className="btn btn-primary" onClick={handleSaveChanges}>Guardar Cambios</button>
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => setShowModal(false)}
+                >
+                  Cancelar
+                </button>
+                <button className="btn btn-primary" onClick={handleSaveChanges}>
+                  Guardar Cambios
+                </button>
               </div>
             </div>
           </div>
