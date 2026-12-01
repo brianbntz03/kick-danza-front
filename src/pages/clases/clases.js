@@ -40,16 +40,7 @@ export function ListadoClases() {
     fetchData();
   }, []);
 
-  // --- Mapeo de nombres ---
-  const getNombreProfesor = (id) => {
-    const p = profesores.find((item) => Number(item.id) === Number(id));
-    return p ? p.nombre : "Sin profesor";
-  };
-
-  const getNombreActividad = (id) => {
-    const a = actividades.find((item) => Number(item.id) === Number(id));
-    return a ? a.nombre : "Sin actividad";
-  };
+  
 
   // --- Acciones ---
   const handleEditClick = (clase) => {

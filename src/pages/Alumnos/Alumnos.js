@@ -5,7 +5,7 @@ export function ListadoAlumnos() {
   const [alumnos, setAlumnos] = useState([]);
   const [loading, setLoading] = useState(true);
   // eslint-disable-line no-unused-vars
-const [error, setError] = useState(null);
+const [ setError] = useState(null);
 
   // --- Estados para la edición ---
   const [showModal, setShowModal] = useState(false);

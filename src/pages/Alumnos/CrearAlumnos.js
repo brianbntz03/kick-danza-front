@@ -4,7 +4,7 @@ import Swal from "sweetalert2";
 
 export default function CrearAlumnos() {
   const [nombre, setNombre] = useState("");
-  const [descripcion, setDescripcion] = useState("");
+  const [setDescripcion] = useState("");
   const [dni, setDni] = useState("");
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");

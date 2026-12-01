@@ -12,7 +12,7 @@ export default function CrearClase() {
   const [profesores, setProfesores] = useState([]);
   const [actividades, setActividades] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState({ type: "", msg: "" });
+  const [setStatus] = useState({ type: "", msg: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
 
