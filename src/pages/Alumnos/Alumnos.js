@@ -5,7 +5,7 @@ export function ListadoAlumnos() {
   const [alumnos, setAlumnos] = useState([]);
   const [loading, setLoading] = useState(true);
   // eslint-disable-line no-unused-vars
-const [ setError] = useState(null);
+  const [setError] = useState(null);
 
   // --- Estados para la edición ---
   const [showModal, setShowModal] = useState(false);
@@ -30,6 +30,7 @@ const [ setError] = useState(null);
   };
 
   useEffect(() => {
+    const fetchAlumnos = async () => {};
     fetchAlumnos();
   }, []);
 
@@ -100,12 +101,8 @@ const [ setError] = useState(null);
                 <td>{alumno.nombre}</td>
                 <td>{alumno.dni}</td>
                 <td>{alumno.telefono}</td>
-                <td>
-                  {alumno.fechaNacimiento}
-                </td>
-                <td>
-                  {alumno.fechaInscripcion}
-                </td>
+                <td>{alumno.fechaNacimiento}</td>
+                <td>{alumno.fechaInscripcion}</td>
                 <td>
                   <button
                     className="btn btn-sm btn-primary mr-2"
@@ -210,7 +207,7 @@ const [ setError] = useState(null);
                   <input
                     type="date"
                     className="form-control"
-                    value={alumnoEditando.fechaInscripcion }
+                    value={alumnoEditando.fechaInscripcion}
                     onChange={(e) =>
                       setAlumnoEditando({
                         ...alumnoEditando,

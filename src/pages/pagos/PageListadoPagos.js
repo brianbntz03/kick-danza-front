@@ -8,9 +8,9 @@ const PageListadoPagos = () => {
       <div class="card-header">
         <h3 claas="card-title">Listado pagos</h3>
         <div className="card-tools">
-          <a href="#" className="btn btn-tool btn-sm">
+          <button className="btn btn-tool btn-sm">
             <i className="fas fa-bars" />
-          </a>
+          </button>
         </div>
         
       </div>

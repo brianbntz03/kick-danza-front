@@ -8,12 +8,12 @@ const Profesores = () => {
         <h1 className="card-title">Profesores</h1>
         <div className="card-tools">
           <a class="btn btn-sm btn-info float-right" href='/crearcategorias' > Profesores</a>
-          <a href="#" className="btn btn-tool btn-sm">
+          <button className="btn btn-tool btn-sm">
             <i className="fas fa-download" />
-          </a>
-          <a href="#" className="btn btn-tool btn-sm">
+          </button>
+          <button className="btn btn-tool btn-sm">
             <i className="fas fa-bars" />
-          </a>
+          </button>
         </div>
       </div>
       <div className="card-body table-responsive p-0">

@@ -31,6 +31,7 @@ const [ setError] = useState(null);
   };
 
   useEffect(() => {
+    const fetchProfesores = async () => {};
     fetchProfesores();
   }, []);
 
