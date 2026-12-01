@@ -45,8 +45,10 @@ export function ListadoActividades() {
       const { id, ...datos } = actividadEditando;
 
       await api.patch(`/actividades/${id}`, datos);
+      setActividades((prev) =>
+      prev.map((act) => (act.id === id ? { ...act, ...datos } : act))
+    );
       setShowModal(false);
-      fetchData(); 
       alert("Actividad actualizada");
     } catch (err) {
       alert("Error al actualizar");
@@ -57,6 +59,7 @@ export function ListadoActividades() {
     if (!window.confirm("¿Estás seguro?")) return;
     try {
       await api.delete(`/actividades/${id}`);
+      setActividades((prev) => prev.filter((act) => act.id !== id));
       fetchData();
       alert("Eliminado con éxito");
     } catch (err) {
